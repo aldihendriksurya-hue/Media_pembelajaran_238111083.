@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kuis Struktur Data</title>
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background-color: #FFA500; /* Orange medium */
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255,255,255,0.1),
+          rgba(255,255,255,0.1) 10px,
+          transparent 10px,
+          transparent 20px
+        );
+      font-family: "Bitter", serif;
+      color: #333;
+    }
+
+    header {
+      background-color: #000000; /* Hitam */
+      padding: 20px 50px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      animation: slideDown 1s ease-out;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .logo {
+      font-weight: bold;
+      font-size: 1.5em;
+      color: #fff;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    nav ul {
+      display: flex;
+      list-style-type: none;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+      animation: fadeInUp 1.2s ease-out;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    nav .cta {
+      background-color: #FF8C00; /* Orange gelap */
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      animation: bounceIn 1.5s ease-out;
+    }
+
+    section {
+      padding: 40px 50px;
+      margin: 20px;
+      background-color: #fff;
+      border-radius: 8px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    h1, h2 {
+      color: #000000; /* Hitam */
+    }
+
+    section p {
+      margin-top: 15px;
+      font-size: 1.1em;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #696969;
+      color: #fff;
+      animation: slideUp 1s ease-out;
+    }
+
+    /* Hover effects */
+    nav ul li a:hover {
+      color: #FFA500; /* Orange */
+    }
+
+    nav .cta:hover {
+      background-color: #E67E00;
+    }
+
+    /* Keyframe Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      50% { transform: scale(1.05); }
+      70% { transform: scale(0.9); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Quiz Styles */
+    .quiz-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .quiz-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .quiz-progress {
+      height: 10px;
+      background-color: #e0e0e0;
+      border-radius: 5px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .quiz-progress-bar {
+      height: 100%;
+      background-color: #FF8C00; /* Orange gelap */
+      width: 0%;
+      transition: width 0.5s ease;
+    }
+
+    .question-container {
+      margin-bottom: 30px;
+    }
+
+    .question-number {
+      font-size: 1.2em;
+      font-weight: bold;
+      color: #FF8C00; /* Orange gelap */
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 1.3em;
+      margin-bottom: 20px;
+    }
+
+    .options-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+
+    .option {
+      background-color: #f5f5f5;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      padding: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .option:hover {
+      background-color: #e9e9e9;
+      border-color: #FF8C00; /* Orange gelap */
+    }
+
+    .option.selected {
+      background-color: #FF8C00; /* Orange gelap */
+      color: white;
+      border-color: #FF8C00;
+    }
+
+    .option.correct {
+      background-color: #4CAF50;
+      color: white;
+      border-color: #4CAF50;
+    }
+
+    .option.incorrect {
+      background-color: #F44336;
+      color: white;
+      border-color: #F44336;
+    }
+
+    .quiz-controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .quiz-btn {
+      background-color: #FF8C00; /* Orange gelap */
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 12px 25px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .quiz-btn:hover {
+      background-color: #E67E00;
+    }
+
+    .quiz-btn:disabled {
+      background-color: #cccccc;
+      cursor: not-allowed;
+    }
+
+    .quiz-btn.next {
+      background-color: #000000; /* Hitam */
+    }
+
+    .quiz-btn.next:hover {
+      background-color: #333333;
+    }
+
+    .result-container {
+      text-align: center;
+      padding: 30px;
+      display: none;
+    }
+
+    .result-score {
+      font-size: 2.5em;
+      font-weight: bold;
+      color: #FF8C00; /* Orange gelap */
+      margin: 20px 0;
+    }
+
+    .result-message {
+      font-size: 1.2em;
+      margin-bottom: 30px;
+    }
+
+    .restart-btn {
+      background-color: #000000; /* Hitam */
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 12px 25px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .restart-btn:hover {
+      background-color: #333333;
+    }
+
+    .welcome-section {
+      text-align: center;
+      padding: 30px;
+      background-color: #fff8e1;
+      border-radius: 8px;
+      margin-bottom: 30px;
+      border-left: 4px solid #FF8C00;
+    }
+
+    .start-btn {
+      background: linear-gradient(135deg, #FF8C00 0%, #E67E00 100%);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 15px 30px;
+      font-size: 1.2em;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: all 0.3s ease;
+      font-weight: bold;
+    }
+
+    .start-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 15px rgba(255, 140, 0, 0.4);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 20px;
+      }
+      
+      nav {
+        flex-direction: column;
+      }
+      
+      nav ul {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      nav ul li {
+        margin: 5px 10px;
+      }
+      
+      section {
+        padding: 20px;
+        margin: 10px;
+      }
+      
+      .quiz-controls {
+        flex-direction: column;
+        gap: 10px;
+      }
+      
+      .quiz-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  
+  <header>
+    <nav>
+      <div class="logo">Struktur Data</div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tujuan.html">Tujuan</a></li>
+        <li><a href="materi.html">Materi</a></li>
+        <li><a href="tugas.html">Tugas</a></li>
+        <li><a href="kuis.html">Kuis</a></li>
+        <li><a href="kesimpulan.html">Kesimpulan</a></li>
+      </ul>
+      <a href="materi.html" class="cta">Pelajari Materi</a>
+    </nav>
+  </header>
+
+  <section id="kuis">
+    <div class="quiz-container">
+      <div class="quiz-header">
+        <h1>Kuis Struktur Data</h1>
+        <p>Uji pengetahuan Anda tentang Struktur Data dengan kuis interaktif ini!</p>
+      </div>
+      
+      <!-- Welcome Section -->
+      <div class="welcome-section" id="welcome-section">
+        <h2>Selamat Datang di Kuis Struktur Data!</h2>
+        <p>Kuis ini terdiri dari 10 pertanyaan pilihan ganda tentang konsep dasar Struktur Data.</p>
+        <p><strong>Instruksi:</strong></p>
+        <ul style="text-align: left; display: inline-block; margin: 15px 0;">
+          <li>Pilih jawaban yang paling tepat untuk setiap pertanyaan</li>
+          <li>Gunakan tombol "Sebelumnya" dan "Selanjutnya" untuk navigasi</li>
+          <li>Anda dapat mengubah jawaban kapan saja sebelum melihat hasil</li>
+          <li>Nilai akan ditampilkan di akhir kuis</li>
+        </ul>
+        <button class="start-btn" id="start-btn">Mulai Kuis Sekarang!</button>
+      </div>
+      
+      <!-- Quiz Content (Initially Hidden) -->
+      <div id="quiz-content" style="display: none;">
+        <div class="quiz-progress">
+          <div class="quiz-progress-bar" id="progress-bar"></div>
+        </div>
+        
+        <div class="question-container" id="question-container">
+          <div class="question-number" id="question-number">Pertanyaan 1 dari 10</div>
+          <div class="question-text" id="question-text">Struktur data manakah yang menggunakan prinsip LIFO (Last In First Out)?</div>
+          <div class="options-container" id="options-container">
+            <div class="option" data-index="0">Queue</div>
+            <div class="option" data-index="1">Stack</div>
+            <div class="option" data-index="2">Linked List</div>
+            <div class="option" data-index="3">Tree</div>
+          </div>
+        </div>
+        
+        <div class="quiz-controls">
+          <button class="quiz-btn prev" id="prev-btn" disabled>Sebelumnya</button>
+          <button class="quiz-btn next" id="next-btn">Selanjutnya</button>
+        </div>
+      </div>
+      
+      <!-- Results Section -->
+      <div class="result-container" id="result-container">
+        <h2>Hasil Kuis Anda</h2>
+        <div class="result-score" id="result-score">0/10</div>
+        <div class="result-message" id="result-message"></div>
+        <button class="restart-btn" id="restart-btn">Mulai Kuis Lagi</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Stenli Hendrik</p>
+  </footer>
+
+  <script>
+    // Data kuis Struktur Data
+    const quizData = [
+      {
+        question: "Struktur data manakah yang menggunakan prinsip LIFO (Last In First Out)?",
+        options: ["Queue", "Stack", "Linked List", "Tree"],
+        correct: 1
+      },
+      {
+        question: "Apa kompleksitas waktu untuk mengakses elemen dalam array?",
+        options: ["O(1)", "O(n)", "O(log n)", "O(n²)"],
+        correct: 0
+      },
+      {
+        question: "Struktur data manakah yang paling efisien untuk operasi penyisipan dan penghapusan di awal?",
+        options: ["Array", "Linked List", "Stack", "Queue"],
+        correct: 1
+      },
+      {
+        question: "Apa yang dimaksud dengan Binary Search Tree?",
+        options: [
+          "Tree dengan setiap node memiliki maksimal 2 anak",
+          "Tree yang digunakan untuk pencarian biner",
+          "Tree yang selalu seimbang",
+          "Tree dengan node yang diurutkan"
+        ],
+        correct: 0
+      },
+      {
+        question: "Operasi 'enqueue' dan 'dequeue' terkait dengan struktur data apa?",
+        options: ["Stack", "Queue", "Tree", "Graph"],
+        correct: 1
+      },
+      {
+        question: "Apa kompleksitas waktu worst-case untuk Binary Search Tree yang tidak seimbang?",
+        options: ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+        correct: 2
+      },
+      {
+        question: "Struktur data manakah yang paling tepat untuk merepresentasikan hubungan pertemanan di media sosial?",
+        options: ["Array", "Linked List", "Tree", "Graph"],
+        correct: 3
+      },
+      {
+        question: "Apa fungsi dari algoritma BFS (Breadth-First Search)?",
+        options: [
+          "Mencari jalur terpendek dalam graph",
+          "Mengurutkan data",
+          "Mencari nilai maksimum",
+          "Menyimpan data sementara"
+        ],
+        correct: 0
+      },
+      {
+        question: "Dalam linked list, apa yang disimpan dalam setiap node selain data?",
+        options: [
+          "Pointer ke node sebelumnya dan berikutnya",
+          "Hanya pointer ke node berikutnya",
+          "Index array",
+          "Key untuk hashing"
+        ],
+        correct: 0
+      },
+      {
+        question: "Struktur data manakah yang menggunakan konsep hashing?",
+        options: ["Stack", "Queue", "Hash Table", "Binary Tree"],
+        correct: 2
+      }
+    ];
+
+    // Variabel kuis
+    let currentQuestion = 0;
+    let score = 0;
+    let userAnswers = new Array(quizData.length).fill(null);
+
+    // Elemen DOM
+    const welcomeSection = document.getElementById('welcome-section');
+    const startBtn = document.getElementById('start-btn');
+    const quizContent = document.getElementById('quiz-content');
+    const questionNumberEl = document.getElementById('question-number');
+    const questionTextEl = document.getElementById('question-text');
+    const optionsContainerEl = document.getElementById('options-container');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const progressBar = document.getElementById('progress-bar');
+    const resultContainer = document.getElementById('result-container');
+    const resultScore = document.getElementById('result-score');
+    const resultMessage = document.getElementById('result-message');
+    const restartBtn = document.getElementById('restart-btn');
+
+    // Fungsi untuk memulai kuis
+    function startQuiz() {
+      welcomeSection.style.display = 'none';
+      quizContent.style.display = 'block';
+      loadQuestion();
+    }
+
+    // Fungsi untuk memuat pertanyaan
+    function loadQuestion() {
+      const currentQuizData = quizData[currentQuestion];
+      
+      // Update nomor pertanyaan
+      questionNumberEl.textContent = `Pertanyaan ${currentQuestion + 1} dari ${quizData.length}`;
+      
+      // Update teks pertanyaan
+      questionTextEl.textContent = currentQuizData.question;
+      
+      // Update opsi jawaban
+      optionsContainerEl.innerHTML = '';
+      currentQuizData.options.forEach((option, index) => {
+        const optionElement = document.createElement('div');
+        optionElement.classList.add('option');
+        optionElement.textContent = option;
+        optionElement.setAttribute('data-index', index);
+        
+        // Tandai jawaban yang sudah dipilih sebelumnya
+        if (userAnswers[currentQuestion] === index) {
+          optionElement.classList.add('selected');
+        }
+        
+        optionElement.addEventListener('click', selectOption);
+        optionsContainerEl.appendChild(optionElement);
+      });
+      
+      // Update status tombol
+      prevBtn.disabled = currentQuestion === 0;
+      
+      // Update progress bar
+      progressBar.style.width = `${((currentQuestion + 1) / quizData.length) * 100}%`;
+    }
+
+    // Fungsi untuk memilih opsi
+    function selectOption(e) {
+      const selectedOption = e.target;
+      const selectedIndex = parseInt(selectedOption.getAttribute('data-index'));
+      
+      // Hapus pilihan sebelumnya
+      const options = optionsContainerEl.querySelectorAll('.option');
+      options.forEach(option => {
+        option.classList.remove('selected');
+      });
+      
+      // Tandai pilihan baru
+      selectedOption.classList.add('selected');
+      
+      // Simpan jawaban pengguna
+      userAnswers[currentQuestion] = selectedIndex;
+      
+      // Aktifkan tombol selanjutnya jika belum diaktifkan
+      if (currentQuestion === quizData.length - 1) {
+        nextBtn.textContent = 'Lihat Hasil';
+      }
+    }
+
+    // Fungsi untuk menampilkan hasil
+    function showResults() {
+      // Hitung skor
+      score = 0;
+      userAnswers.forEach((answer, index) => {
+        if (answer === quizData[index].correct) {
+          score++;
+        }
+      });
+      
+      // Tampilkan skor
+      resultScore.textContent = `${score}/${quizData.length}`;
+      
+      // Tampilkan pesan berdasarkan skor
+      if (score === quizData.length) {
+        resultMessage.textContent = "Luar biasa! Anda benar-benar menguasai Struktur Data! 🎉";
+      } else if (score >= quizData.length * 0.7) {
+        resultMessage.textContent = "Bagus! Pengetahuan Anda tentang Struktur Data cukup baik. 👍";
+      } else if (score >= quizData.length * 0.5) {
+        resultMessage.textContent = "Cukup baik, tetapi masih ada ruang untuk meningkatkan pengetahuan Anda tentang Struktur Data. 💪";
+      } else {
+        resultMessage.textContent = "Anda perlu mempelajari lebih lanjut tentang Struktur Data. Jangan menyerah! 📚";
+      }
+      
+      // Sembunyikan kontainer pertanyaan dan tampilkan hasil
+      quizContent.style.display = 'none';
+      resultContainer.style.display = 'block';
+    }
+
+    // Fungsi untuk mengulang kuis
+    function restartQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      userAnswers.fill(null);
+      
+      // Reset tampilan
+      resultContainer.style.display = 'none';
+      welcomeSection.style.display = 'block';
+      nextBtn.textContent = 'Selanjutnya';
+    }
+
+    // Event listener untuk tombol mulai
+    startBtn.addEventListener('click', startQuiz);
+
+    // Event listener untuk tombol navigasi
+    prevBtn.addEventListener('click', () => {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        loadQuestion();
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (currentQuestion < quizData.length - 1) {
+        currentQuestion++;
+        loadQuestion();
+      } else {
+        showResults();
+      }
+    });
+
+    restartBtn.addEventListener('click', restartQuiz);
+  </script>
+</body>
+</html>

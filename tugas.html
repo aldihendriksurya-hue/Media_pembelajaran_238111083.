@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Struktur Data - Tugas</title>
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #FFA500; /* Orange medium */
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255,255,255,0.1),
+          rgba(255,255,255,0.1) 10px,
+          transparent 10px,
+          transparent 20px
+        );
+      font-family: "Bitter", serif;
+    }
+
+    header {
+      background-color: #000000; /* Hitam */
+      padding: 20px 50px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      animation: slideDown 1s ease-out;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .logo {
+      font-weight: bold;
+      font-size: 1.5em;
+      color: #fff;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    nav ul {
+      display: flex;
+      list-style-type: none;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+      animation: fadeInUp 1.2s ease-out;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    nav .cta {
+      background-color: #FF8C00; /* Orange gelap */
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      animation: bounceIn 1.5s ease-out;
+    }
+
+    section {
+      padding: 40px 50px;
+      margin: 20px 0;
+      background-color: #fff;
+      border-radius: 8px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    h1, h2 {
+      color: #000000; /* Hitam */
+    }
+
+    section p {
+      margin-top: 15px;
+      font-size: 1.1em;
+      line-height: 1.6;
+    }
+
+    section ul {
+      margin-top: 20px;
+      padding-left: 20px;
+    }
+
+    section ul li {
+      margin-bottom: 10px;
+      font-size: 1.1em;
+      line-height: 1.6;
+      animation: fadeInUp 2.5s ease-out;
+    }
+
+    section h2 {
+      margin-top: 30px;
+      animation: fadeInUp 2s ease-out;
+    }
+
+    .task {
+      margin-bottom: 30px;
+      padding: 25px;
+      border: 2px solid #FF8C00;
+      border-radius: 8px;
+      background-color: #f9f9f9;
+      animation: fadeInUp 2.5s ease-out;
+      transition: transform 0.3s ease;
+    }
+
+    .task:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .task h3 {
+      color: #000000;
+      margin-bottom: 15px;
+      font-size: 1.3em;
+      border-bottom: 2px solid #FF8C00;
+      padding-bottom: 10px;
+    }
+
+    .task p {
+      margin-bottom: 15px;
+    }
+
+    .task ol {
+      margin-left: 20px;
+      margin-bottom: 15px;
+    }
+
+    .task ol li {
+      margin-bottom: 8px;
+      padding-left: 10px;
+    }
+
+    .task textarea {
+      width: 100%;
+      height: 120px;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 1em;
+      resize: vertical;
+      transition: border-color 0.3s ease;
+    }
+
+    .task textarea:focus {
+      outline: none;
+      border-color: #FF8C00;
+      box-shadow: 0 0 5px rgba(255, 140, 0, 0.3);
+    }
+
+    .task button {
+      background-color: #FF8C00;
+      color: #fff;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1em;
+      font-weight: bold;
+      margin-top: 15px;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .task button:hover {
+      background-color: #E67E00;
+      transform: translateY(-2px);
+    }
+
+    .difficulty {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8em;
+      font-weight: bold;
+      margin-left: 10px;
+    }
+
+    .easy {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .medium {
+      background-color: #FF9800;
+      color: white;
+    }
+
+    .hard {
+      background-color: #F44336;
+      color: white;
+    }
+
+    .deadline {
+      color: #666;
+      font-style: italic;
+      margin-top: 10px;
+      font-size: 0.9em;
+    }
+
+    .code-area {
+      background-color: #2d3436;
+      color: #f8f9fa;
+      padding: 15px;
+      border-radius: 6px;
+      margin: 15px 0;
+      font-family: 'Courier New', monospace;
+      overflow-x: auto;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #696969;
+      color: #fff;
+      animation: slideUp 1s ease-out;
+    }
+
+    /* Hover effects */
+    nav ul li a:hover {
+      color: #FFA500;
+    }
+
+    nav .cta:hover {
+      background-color: #E67E00;
+    }
+
+    /* Keyframe Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      50% { transform: scale(1.05); }
+      70% { transform: scale(0.9); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 20px;
+      }
+      
+      nav {
+        flex-direction: column;
+      }
+      
+      nav ul {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      nav ul li {
+        margin: 5px 10px;
+      }
+      
+      section {
+        padding: 20px;
+        margin: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <header>
+    <nav>
+      <div class="logo">Struktur Data</div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tujuan.html">Tujuan</a></li>
+        <li><a href="materi.html">Materi</a></li>
+        <li><a href="tugas.html">Tugas</a></li>
+        <li><a href="kuis.html">Kuis</a></li>
+        <li><a href="kesimpulan.html">Kesimpulan</a></li>
+      </ul>
+      <a href="kuis.html" class="cta">Kerjakan Kuis</a>
+    </nav>
+  </header>
+  
+  <section id="tugas">
+    <h1>Tugas Pembelajaran Struktur Data</h1>
+    <p>Berikut adalah beberapa tugas untuk menguji pemahaman Anda terhadap materi Struktur Data yang telah dipelajari. Kerjakan tugas ini dengan baik dan kirimkan jawaban Anda melalui form yang disediakan.</p>
+    
+    <div class="task">
+      <h3>Tugas 1: Implementasi Array dan Linked List <span class="difficulty easy">Mudah</span></h3>
+      <p>Buat program dalam bahasa pemrograman pilihan Anda yang mengimplementasikan:</p>
+      <ol>
+        <li>Array satu dimensi dengan 10 elemen bilangan bulat</li>
+        <li>Singly Linked List dengan operasi tambah, hapus, dan tampilkan</li>
+      </ol>
+      <p><strong>Kriteria Penilaian:</strong></p>
+      <ul>
+        <li>Kebenaran implementasi struktur data</li>
+        <li>Kelengkapan operasi dasar</li>
+        <li>Kemudahan penggunaan program</li>
+      </ul>
+      <div class="code-area">
+        // Contoh struktur untuk referensi<br>
+        struct Node {<br>
+        &nbsp;&nbsp;int data;<br>
+        &nbsp;&nbsp;struct Node* next;<br>
+        };
+      </div>
+      <textarea placeholder="Tulis kode program Anda di sini atau deskripsikan pendekatan yang digunakan..."></textarea>
+      <p class="deadline">⏰ Deadline: 7 hari dari sekarang</p>
+      <button type="button">Kirim Jawaban</button>
+    </div>
+    
+    <div class="task">
+      <h3>Tugas 2: Stack dan Queue Implementation <span class="difficulty medium">Sedang</span></h3>
+      <p>Implementasikan Stack dan Queue menggunakan array dan linked list. Program harus mendukung operasi:</p>
+      <ol>
+        <li>Stack: push, pop, peek, isEmpty</li>
+        <li>Queue: enqueue, dequeue, front, isEmpty</li>
+      </ol>
+      <p><strong>Bonus:</strong> Buat program yang menggunakan stack untuk membalik string dan queue untuk simulasi antrian.</p>
+      <div class="code-area">
+        // Contoh operasi stack<br>
+        void push(int value);<br>
+        int pop();<br>
+        int peek();<br>
+        bool isEmpty();
+      </div>
+      <textarea placeholder="Tulis kode program Anda di sini atau deskripsikan pendekatan yang digunakan..."></textarea>
+      <p class="deadline">⏰ Deadline: 10 hari dari sekarang</p>
+      <button type="button">Kirim Jawaban</button>
+    </div>
+    
+    <div class="task">
+      <h3>Tugas 3: Binary Search Tree <span class="difficulty medium">Sedang</span></h3>
+      <p>Buat implementasi Binary Search Tree (BST) dengan fungsi-fungsi berikut:</p>
+      <ol>
+        <li>Insert node</li>
+        <li>Search node</li>
+        <li>In-order, Pre-order, dan Post-order traversal</li>
+        <li>Find minimum dan maximum value</li>
+        <li>Delete node</li>
+      </ol>
+      <p><strong>Contoh data:</strong> [50, 30, 70, 20, 40, 60, 80]</p>
+      <div class="code-area">
+        // Struktur node BST<br>
+        struct TreeNode {<br>
+        &nbsp;&nbsp;int data;<br>
+        &nbsp;&nbsp;struct TreeNode* left;<br>
+        &nbsp;&nbsp;struct TreeNode* right;<br>
+        };
+      </div>
+      <textarea placeholder="Tulis kode program Anda di sini atau deskripsikan pendekatan yang digunakan..."></textarea>
+      <p class="deadline">⏰ Deadline: 14 hari dari sekarang</p>
+      <button type="button">Kirim Jawaban</button>
+    </div>
+    
+    <div class="task">
+      <h3>Tugas 4: Analisis Kompleksitas Algoritma <span class="difficulty hard">Sulit</span></h3>
+      <p>Analisis kompleksitas waktu dan ruang untuk algoritma-algoritma berikut:</p>
+      <ol>
+        <li>Algoritma pencarian linear vs binary search</li>
+        <li>Algoritma sorting (bubble sort, merge sort, quick sort)</li>
+        <li>Operasi pada berbagai struktur data (array, linked list, BST)</li>
+      </ol>
+      <p><strong>Output yang diharapkan:</strong> Tabel perbandingan kompleksitas dan penjelasan kapan menggunakan masing-masing algoritma.</p>
+      <div class="code-area">
+        // Contoh analisis<br>
+        Linear Search: O(n) - Best: O(1), Worst: O(n)<br>
+        Binary Search: O(log n) - Best: O(1), Worst: O(log n)<br>
+        Bubble Sort: O(n²) - Best: O(n), Worst: O(n²)
+      </div>
+      <textarea placeholder="Tulis analisis dan kesimpulan Anda di sini..."></textarea>
+      <p class="deadline">⏰ Deadline: 21 hari dari sekarang</p>
+      <button type="button">Kirim Jawaban</button>
+    </div>
+    
+    <div class="task">
+      <h3>Tugas 5: Aplikasi Struktur Data dalam Masalah Nyata <span class="difficulty hard">Sulit</span></h3>
+      <p>Pilih satu masalah dunia nyata dan implementasikan solusinya menggunakan struktur data yang tepat:</p>
+      <ol>
+        <li><strong>Pilihan 1:</strong> Sistem manajemen tugas menggunakan priority queue</li>
+        <li><strong>Pilihan 2:</strong> Sistem pencarian kontak menggunakan hash table</li>
+        <li><strong>Pilihan 3:</strong> Simulasi jaringan sosial menggunakan graph</li>
+        <li><strong>Pilihan 4:</strong> Sistem manajemen file menggunakan tree</li>
+      </ol>
+      <p><strong>Persyaratan:</strong> Dokumentasi lengkap, testing, dan penjelasan mengapa struktur data tersebut dipilih.</p>
+      <textarea placeholder="Deskripsikan proyek Anda, struktur data yang digunakan, dan implementasinya..."></textarea>
+      <p class="deadline">⏰ Deadline: 30 hari dari sekarang</p>
+      <button type="button">Kirim Jawaban</button>
+    </div>
+    
+    <div style="background-color: #fff8e1; padding: 20px; border-radius: 8px; border-left: 4px solid #FF8C00; margin-top: 30px;">
+      <h3 style="color: #000000; margin-bottom: 15px;">📝 Petunjuk Pengerjaan</h3>
+      <ul>
+        <li>Gunakan bahasa pemrograman yang Anda kuasai (Java, Python, C++, dll.)</li>
+        <li>Berikan komentar yang jelas pada kode program</li>
+        <li>Test program dengan berbagai kasus penggunaan</li>
+        <li>Lampirkan screenshot output jika diperlukan</li>
+        <li>Jelaskan algoritma dan struktur data yang digunakan</li>
+      </ul>
+      <p style="margin-top: 15px; font-weight: bold;">Setelah menyelesaikan tugas, lanjutkan ke halaman kuis untuk menguji pengetahuan Anda lebih lanjut!</p>
+    </div>
+  </section>
+  
+  <footer>
+    <p>&copy; 2025 Safehuk Frit </p>
+  </footer>
+</body>
+</html>

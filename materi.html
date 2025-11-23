@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Struktur Data - Materi</title>
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #FFA500; /* Orange medium */
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255,255,255,0.1),
+          rgba(255,255,255,0.1) 10px,
+          transparent 10px,
+          transparent 20px
+        );
+      font-family: "Bitter", serif;
+    }
+
+    header {
+      background-color: #000000; /* Hitam */
+      padding: 20px 50px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      animation: slideDown 1s ease-out;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .logo {
+      font-weight: bold;
+      font-size: 1.5em;
+      color: #fff;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    nav ul {
+      display: flex;
+      list-style-type: none;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+      animation: fadeInUp 1.2s ease-out;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    nav .cta {
+      background-color: #FF8C00; /* Orange gelap */
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      animation: bounceIn 1.5s ease-out;
+    }
+
+    section {
+      padding: 40px 50px;
+      margin: 20px;
+      background-color: #fff;
+      border-radius: 8px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    h1, h2 {
+      color: #000000; /* Hitam */
+    }
+
+    section p {
+      margin-top: 15px;
+      font-size: 1.1em;
+      line-height: 1.6;
+    }
+
+    section ul {
+      margin-top: 20px;
+      padding-left: 20px;
+    }
+
+    section ul li {
+      margin-bottom: 10px;
+      font-size: 1.1em;
+      line-height: 1.6;
+      animation: fadeInUp 2.5s ease-out;
+    }
+
+    section h2 {
+      margin-top: 30px;
+      animation: fadeInUp 2s ease-out;
+    }
+
+    .book-link {
+      text-align: center;
+      margin-top: 30px;
+      animation: fadeInUp 2s ease-out;
+    }
+
+    .book-link a {
+      background-color: #FF8C00;
+      color: #fff;
+      padding: 15px 30px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-block;
+      transition: background-color 0.3s;
+    }
+
+    .book-link a:hover {
+      background-color: #E67E00;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #696969;
+      color: #fff;
+      animation: slideUp 1s ease-out;
+    }
+
+    /* Hover effects */
+    nav ul li a:hover {
+      color: #FFA500;
+    }
+
+    nav .cta:hover {
+      background-color: #E67E00;
+    }
+
+    /* Keyframe Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      50% { transform: scale(1.05); }
+      70% { transform: scale(0.9); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Gaya tambahan untuk materi struktur data */
+    .materi-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .materi-card {
+      background-color: #f8f9fa;
+      border-radius: 8px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      border-left: 4px solid #FF8C00;
+    }
+
+    .code-example {
+      background-color: #2d3436;
+      color: #f8f9fa;
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 15px;
+      font-family: monospace;
+      overflow-x: auto;
+    }
+
+    .visualization {
+      display: flex;
+      justify-content: center;
+      margin: 20px 0;
+      padding: 15px;
+      background-color: #e9ecef;
+      border-radius: 8px;
+    }
+
+    .node {
+      width: 50px;
+      height: 50px;
+      background-color: #FF8C00;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+
+    .arrow {
+      align-self: center;
+      font-size: 24px;
+      color: #000000;
+    }
+
+    .table-container {
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #FF8C00;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 20px;
+      }
+      
+      nav {
+        flex-direction: column;
+      }
+      
+      nav ul {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      nav ul li {
+        margin: 5px 10px;
+      }
+      
+      section {
+        padding: 20px;
+        margin: 10px;
+      }
+      
+      .visualization {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <header>
+    <nav>
+      <div class="logo">Struktur Data</div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tujuan.html">Tujuan</a></li>
+        <li><a href="materi.html">Materi</a></li>
+        <li><a href="tugas.html">Tugas</a></li>
+        <li><a href="kuis.html">Kuis</a></li>
+        <li><a href="kesimpulan.html">Kesimpulan</a></li>
+      </ul>
+      <a href="tugas.html" class="cta">Kerjakan Tugas</a>
+    </nav>
+  </header>
+  
+  <section id="materi">
+    <div class="materi-container">
+      <h1>Materi Pembelajaran Struktur Data</h1>
+      <p>Struktur data adalah cara khusus untuk mengorganisasi dan menyimpan data dalam komputer sehingga data tersebut dapat diakses dan digunakan secara efisien. Pemahaman tentang struktur data sangat penting dalam pengembangan perangkat lunak untuk menciptakan program yang optimal.</p>
+      
+      <div class="materi-card">
+        <h2>1. Konsep Dasar Struktur Data</h2>
+        <p>Struktur data menentukan bagaimana data diatur, dihubungkan, dan dimanipulasi. Pemilihan struktur data yang tepat dapat mempengaruhi:</p>
+        <ul>
+          <li>Kecepatan eksekusi program</li>
+          <li>Penggunaan memori</li>
+          <li>Kemudahan dalam pemeliharaan kode</li>
+          <li>Efisiensi dalam pencarian dan penyimpanan data</li>
+        </ul>
+      </div>
+
+      <div class="materi-card">
+        <h2>2. Array (Larik)</h2>
+        <p>Array adalah kumpulan elemen data yang disimpan dalam lokasi memori yang berurutan. Setiap elemen dapat diakses secara langsung menggunakan indeks.</p>
+        
+        <div class="visualization">
+          <div class="node">A[0]</div>
+          <div class="node">A[1]</div>
+          <div class="node">A[2]</div>
+          <div class="node">A[3]</div>
+          <div class="node">A[4]</div>
+        </div>
+        
+        <div class="code-example">
+          // Deklarasi array dalam Java<br>
+          int[] numbers = {10, 20, 30, 40, 50};<br>
+          <br>
+          // Mengakses elemen array<br>
+          System.out.println(numbers[2]); // Output: 30
+        </div>
+        
+        <p><strong>Karakteristik Array:</strong></p>
+        <ul>
+          <li>Akses langsung ke elemen menggunakan indeks</li>
+          <li>Ukuran tetap setelah deklarasi</li>
+          <li>Efisien untuk operasi pencarian berdasarkan indeks</li>
+          <li>Kurang efisien untuk operasi penyisipan dan penghapusan</li>
+        </ul>
+      </div>
+
+      <div class="materi-card">
+        <h2>3. Linked List (Senarai Berantai)</h2>
+        <p>Linked list adalah struktur data linear di mana elemen-elemennya tidak disimpan di lokasi memori yang berurutan. Setiap elemen (node) berisi data dan referensi (pointer) ke elemen berikutnya.</p>
+        
+        <div class="visualization">
+          <div class="node">5</div>
+          <div class="arrow">→</div>
+          <div class="node">10</div>
+          <div class="arrow">→</div>
+          <div class="node">15</div>
+          <div class="arrow">→</div>
+          <div class="node">NULL</div>
+        </div>
+
+        <p><strong>Jenis Linked List:</strong></p>
+        <ul>
+          <li><strong>Singly Linked List:</strong> Setiap node hanya memiliki pointer ke node berikutnya</li>
+          <li><strong>Doubly Linked List:</strong> Setiap node memiliki pointer ke node sebelumnya dan berikutnya</li>
+          <li><strong>Circular Linked List:</strong> Node terakhir menunjuk ke node pertama</li>
+        </ul>
+      </div>
+
+      <div class="materi-card">
+        <h2>4. Stack (Tumpukan)</h2>
+        <p>Stack adalah struktur data linear yang mengikuti prinsip LIFO (Last In First Out). Operasi utama pada stack adalah push (menambah elemen) dan pop (menghapus elemen).</p>
+        
+        <div class="visualization" style="flex-direction: column; align-items: center;">
+          <div class="node">40 (TOP)</div>
+          <div class="node">30</div>
+          <div class="node">20</div>
+          <div class="node">10 (BOTTOM)</div>
+        </div>
+
+        <p><strong>Operasi Stack:</strong></p>
+        <ul>
+          <li><strong>Push:</strong> Menambahkan elemen ke atas stack</li>
+          <li><strong>Pop:</strong> Menghapus elemen dari atas stack</li>
+          <li><strong>Peek:</strong> Melihat elemen teratas tanpa menghapus</li>
+          <li><strong>IsEmpty:</strong> Memeriksa apakah stack kosong</li>
+        </ul>
+      </div>
+
+      <div class="materi-card">
+        <h2>5. Queue (Antrian)</h2>
+        <p>Queue adalah struktur data linear yang mengikuti prinsip FIFO (First In First Out). Elemen yang pertama dimasukkan akan menjadi elemen pertama yang dikeluarkan.</p>
+        
+        <div class="visualization">
+          <div class="node">10 (FRONT)</div>
+          <div class="arrow">→</div>
+          <div class="node">20</div>
+          <div class="arrow">→</div>
+          <div class="node">30</div>
+          <div class="arrow">→</div>
+          <div class="node">40 (REAR)</div>
+        </div>
+
+        <p><strong>Operasi Queue:</strong></p>
+        <ul>
+          <li><strong>Enqueue:</strong> Menambahkan elemen ke belakang queue</li>
+          <li><strong>Dequeue:</strong> Menghapus elemen dari depan queue</li>
+          <li><strong>Front:</strong> Melihat elemen depan tanpa menghapus</li>
+          <li><strong>IsEmpty:</strong> Memeriksa apakah queue kosong</li>
+        </ul>
+      </div>
+
+      <div class="materi-card">
+        <h2>6. Tree (Pohon)</h2>
+        <p>Tree adalah struktur data hierarkis yang terdiri dari node-node. Setiap tree memiliki satu node akar (root) dan node-node lainnya terhubung dalam hubungan parent-child.</p>
+        
+        <div class="visualization" style="flex-direction: column; align-items: center;">
+          <div class="node">A (Root)</div>
+          <div style="display: flex; justify-content: center;">
+            <div style="display: flex; flex-direction: column; align-items: center; margin: 0 20px;">
+              <div class="node">B</div>
+              <div style="display: flex;">
+                <div class="node">D</div>
+                <div class="node">E</div>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; margin: 0 20px;">
+              <div class="node">C</div>
+              <div style="display: flex;">
+                <div class="node">F</div>
+                <div class="node">G</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p><strong>Jenis Tree:</strong></p>
+        <ul>
+          <li><strong>Binary Tree:</strong> Setiap node maksimal memiliki 2 anak</li>
+          <li><strong>Binary Search Tree:</strong> Binary tree dengan aturan pengurutan</li>
+          <li><strong>AVL Tree:</strong> Binary search tree yang seimbang</li>
+          <li><strong>B-Tree:</strong> Digunakan dalam sistem database</li>
+        </ul>
+      </div>
+
+      <div class="materi-card">
+        <h2>7. Graph (Graf)</h2>
+        <p>Graph adalah struktur data yang terdiri dari kumpulan node (vertex) dan sisi (edge) yang menghubungkan node-node tersebut.</p>
+        
+        <p><strong>Jenis Graph:</strong></p>
+        <ul>
+          <li><strong>Directed Graph:</strong> Sisi memiliki arah</li>
+          <li><strong>Undirected Graph:</strong> Sisi tidak memiliki arah</li>
+          <li><strong>Weighted Graph:</strong> Sisi memiliki bobot/nilai</li>
+          <li><strong>Unweighted Graph:</strong> Sisi tidak memiliki bobot</li>
+        </ul>
+      </div>
+
+      <div class="materi-card">
+        <h2>8. Perbandingan Kompleksitas Waktu</h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Struktur Data</th>
+                <th>Akses</th>
+                <th>Pencarian</th>
+                <th>Penyisipan</th>
+                <th>Penghapusan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Array</td>
+                <td>O(1)</td>
+                <td>O(n)</td>
+                <td>O(n)</td>
+                <td>O(n)</td>
+              </tr>
+              <tr>
+                <td>Linked List</td>
+                <td>O(n)</td>
+                <td>O(n)</td>
+                <td>O(1)</td>
+                <td>O(1)</td>
+              </tr>
+              <tr>
+                <td>Stack</td>
+                <td>O(n)</td>
+                <td>O(n)</td>
+                <td>O(1)</td>
+                <td>O(1)</td>
+              </tr>
+              <tr>
+                <td>Queue</td>
+                <td>O(n)</td>
+                <td>O(n)</td>
+                <td>O(1)</td>
+                <td>O(1)</td>
+              </tr>
+              <tr>
+                <td>Binary Search Tree</td>
+                <td>O(log n)</td>
+                <td>O(log n)</td>
+                <td>O(log n)</td>
+                <td>O(log n)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p><em>Catatan: O(1) = waktu konstan, O(n) = waktu linear, O(log n) = waktu logaritmik</em></p>
+      </div>
+
+      <div class="materi-card">
+        <h2>9. Aplikasi Struktur Data dalam Dunia Nyata</h2>
+        <ul>
+          <li><strong>Array:</strong> Pengolahan gambar, matriks dalam matematika</li>
+          <li><strong>Linked List:</strong> Implementasi undo/redo, manajemen memori</li>
+          <li><strong>Stack:</strong> Evaluasi ekspresi, backtracking algoritma</li>
+          <li><strong>Queue:</strong> Sistem antrian, penjadwalan proses</li>
+          <li><strong>Tree:</strong> Sistem file, database, kompresi data</li>
+          <li><strong>Graph:</strong> Jaringan sosial, peta navigasi, rekomendasi</li>
+        </ul>
+      </div>
+
+      <div class="book-link">
+        <a href="https://example.com/buku-struktur-data.pdf">Download Materi Lengkap (PDF)</a>
+      </div>
+    </div>
+  </section>
+  
+  <footer>
+    <p>&copy; 2025 Safehuk Frit </p>
+  </footer>
+</body>
+</html>
